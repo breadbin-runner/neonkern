@@ -1,0 +1,6 @@
+# Was die Oberfläche selbst braucht. apt holt Fehlendes beim Update einer älteren Version.
+python3 python3-gi python3-gi-cairo python3-pulsectl gir1.2-gtk-3.0 gir1.2-wnck-3.0 gir1.2-keybinder-3.0
+openbox picom dunst libnotify-bin lightdm lightdm-gtk-greeter xcape xss-lock xclip x11-xserver-utils x11-xkb-utils xsct brightnessctl mate-polkit
+pipewire-pulse pulseaudio-utils cava network-manager bluez avahi-daemon ufw samba samba-vfs-modules wsdd-server
+thunar gvfs-backends xfce4-terminal desktop-file-utils plymouth plymouth-label grub2-common initramfs-tools pkexec
+fonts-jetbrains-mono fonts-inter hunspell-en-us

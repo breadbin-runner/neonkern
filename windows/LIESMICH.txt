@@ -1,0 +1,32 @@
+NEONKERN @V@, C64 COMMAND EDITION
+Das System für alle Rechner
+
+NEBEN WINDOWS INSTALLIEREN
+Öffne Neonkern.exe auf diesem Laufwerk. Das Programm macht auf C: Platz und startet
+den PC danach einmal vom Stick. Dort öffnet sich der Installer. Windows und deine
+Dateien bleiben. Sichere wichtige Dateien trotzdem vorher.
+Meldet sich Windows mit „Der Computer wurde geschützt“, klick auf „Weitere
+Informationen“ und „Trotzdem ausführen“. Das Programm ist nicht signiert.
+
+VOM STICK STARTEN
+Schalte den PC ein und öffne das Startmenü, bei Lenovo mit F12, sonst meist mit F9,
+F10, F11 oder Esc. Am Mac mit Intel-Prozessor halte beim Einschalten die Wahltaste.
+Wähl dann den USB-Stick.
+
+  Ausprobieren            startet vom Stick, merkt sich nichts
+  Portabel starten        merkt sich Programme, WLAN, Einstellungen und Dateien
+                          auf dem Stick. Braucht einen Stick ab 8 GB.
+  Neonkern installieren   auf eine Festplatte, allein oder neben Windows
+
+PORTABEL
+Beim ersten portablen Start richtet Neonkern den Stick ein. Danach startet er von
+selbst portabel, und das Laufwerk DATEN erscheint. Es lässt sich unter Windows, am
+Mac und in Neonkern lesen und beschreiben.
+Fahr Neonkern herunter, bevor du den Stick abziehst. Beschreibst du den Stick neu,
+ist alles darauf weg. Sichere vorher, was du behalten willst.
+
+Meldet der PC beim Start vom Stick „Secure Boot Violation“, dann schalte im BIOS
+„Allow Microsoft 3rd Party UEFI CA“ ein.
+
+MEHR DAZU
+Anleitung, Hilfe, neue Versionen und Quellcode: https://github.com/breadbin-runner/neonkern

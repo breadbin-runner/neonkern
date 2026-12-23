@@ -1,0 +1,17 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='Neonkern'
+icon-theme='Neonkern'
+font-name='Inter 10'
+document-font-name='Inter 10'
+monospace-font-name='JetBrains Mono 10'
+enable-animations=false
+[org.xfce.mousepad.preferences.view]
+color-scheme='neonkern'
+use-default-monospace-font=true
+[org.xfce.mousepad.preferences.window]
+menubar-visible=true
+[org.gnome.Epiphany]
+ask-for-default=false
+[org.gnome.Epiphany.web]
+enable-user-js=true

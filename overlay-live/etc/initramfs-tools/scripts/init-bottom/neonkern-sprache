@@ -1,0 +1,11 @@
+#!/bin/sh
+# Sprache aus dem Startmenü übernehmen. Auf dem portablen Stick nur, wenn dort eine andere gewählt wurde als beim letzten Mal,
+# sonst ginge verloren, was man in den Einstellungen festgelegt hat.
+[ "$1" != prereqs ] || exit 0
+for x in $(cat /proc/cmdline); do case $x in neonkern.lang=*) s=${x#*=} ;; esac; done
+case $s in de) l=de_DE t=de ;; en) l=en_US t=us ;; *) exit 0 ;; esac
+f=$rootmnt/var/lib/neonkern/startsprache
+[ "$(cat $f 2>/dev/null)" != $s ] || exit 0
+mkdir -p ${f%/*}; echo $s > $f
+echo LANG=$l.UTF-8 > $rootmnt/etc/default/locale
+sed -i "s/^XKBLAYOUT=.*/XKBLAYOUT=\"$t\"/" $rootmnt/etc/default/keyboard

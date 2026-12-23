@@ -1,0 +1,45 @@
+#!/bin/sh
+# Portabler Stick: Beim ersten Mal entstehen hinter dem Abbild ein Bereich für Windows und Mac (DATEN, exFAT)
+# und ein Bereich, in dem sich Neonkern alles merkt (ext4). Geschrieben wird nur auf das Laufwerk, von dem gerade gestartet wurde.
+[ "$1" != prereqs ] || exit 0
+grep -qw persistence /proc/cmdline || exit 0
+MARKE=neonkern-mobil  # steht auch als persistence-label im Startmenü
+grep -qw neonkern.lang=en /proc/cmdline && en=1 name=DATA || en= name=DATEN
+sag() { echo "Neonkern: $2"; [ -n "$en" ] && t=$1 || t=$2; plymouth display-message --text="$t" 2>/dev/null; }
+halt() { sag "$1" "$2"; sleep 8; exit 0; }  # dann startet Neonkern ohne Gedächtnis
+
+teil=
+while read -r dev dir rest; do [ "$dir" != /run/live/medium ] || teil=$dev; done < /proc/mounts
+sys=/sys/class/block/${teil##*/}
+[ -n "$teil" ] && [ -e "$sys/partition" ] || halt "Portable mode needs a USB stick. Nothing will be remembered." "Portabel geht nur von einem USB-Stick. Neonkern merkt sich diesmal nichts."
+platte=$(readlink -f "$sys/.."); platte=/dev/${platte##*/}
+case $platte in *[0-9]) p=${platte}p ;; *) p=$platte ;; esac
+
+if [ ! -b ${p}4 ]; then
+  [ ! -b ${p}3 ] || halt "This stick already has other partitions. Write Neonkern to it again to use portable mode." "Auf dem Stick sind schon andere Bereiche. Beschreib ihn neu, dann geht portabel."
+  ende=0
+  for t in /sys/class/block/${platte##*/}/${platte##*/}*; do e=$(($(cat $t/start) + $(cat $t/size))); [ $e -le $ende ] || ende=$e; done
+  a=$(((ende + 8191) / 8192 * 8192)); frei=$(($(cat /sys/class/block/${platte##*/}/size) - a))
+  [ $frei -ge 4194304 ] || halt "This stick is too small for portable mode. Use one with 8 GB or more." "Der Stick ist zu klein für portabel. Nimm einen ab 8 GB."
+  tausch=$((frei / 4)); [ $tausch -le 67108864 ] || tausch=67108864  # ein Viertel, höchstens 32 GB
+  tausch=$((tausch / 8192 * 8192))
+  sag "Preparing the stick, this happens only once ..." "Der Stick wird vorbereitet, das passiert nur einmal ..."
+  dd if=$platte of=/tmp/mbr bs=512 count=1
+  printf 'start=%s, size=%s, type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7, name=%s\nstart=%s, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name=%s\n' $a $tausch $name $((a + tausch)) $MARKE |
+    sfdisk --append --no-reread --no-tell-kernel --wipe never --wipe-partitions always $platte
+  dd if=/tmp/mbr of=$platte bs=512 count=1 conv=notrunc,fsync  # sfdisk entfernt die Startmarkierung, die manches alte BIOS verlangt
+  partx -a --nr 3:4 $platte; udevadm settle
+  [ -b ${p}4 ] || halt "The stick could not be prepared." "Der Stick ließ sich nicht vorbereiten."
+fi
+if [ "$(blkid -s LABEL -o value ${p}4)" != $MARKE ]; then
+  # Nur Bereiche formatieren, die dieses Skript angelegt hat
+  [ "$(sfdisk --part-label $platte 4)" = $MARKE ] || halt "This stick already has other partitions. Write Neonkern to it again to use portable mode." "Auf dem Stick sind schon andere Bereiche. Beschreib ihn neu, dann geht portabel."
+  sag "Preparing the stick, this happens only once ..." "Der Stick wird vorbereitet, das passiert nur einmal ..."
+  mkfs.exfat -L $(sfdisk --part-label $platte 3) ${p}3
+  mkdir -p /tmp/neu; echo "/ union" > /tmp/neu/persistence.conf
+  mkfs.ext4 -qF -m 0 -L $MARKE -d /tmp/neu ${p}4 || halt "The stick could not be prepared." "Der Stick ließ sich nicht vorbereiten."
+  udevadm trigger --settle ${p}3 ${p}4
+  sag " " " "
+fi
+e2fsck -p ${p}4  # falls der Stick beim letzten Mal einfach abgezogen wurde
+exit 0

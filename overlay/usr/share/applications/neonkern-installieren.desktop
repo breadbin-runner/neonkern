@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Neonkern installieren
+Exec=neonkern-installieren
+Icon=neonkern-install
+Categories=System;

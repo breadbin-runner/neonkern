@@ -1,0 +1,31 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition(cx - logo.image.GetWidth() / 2, cy - 170, 1);
+on = Image("an.png"); off = Image("aus.png");
+n = 24; pitch = 12;
+for (i = 0; i < n; i++) {
+  bar[i] = Sprite(off);
+  bar[i].SetPosition(cx - n * pitch / 2 + i * pitch, cy + 90, 1);
+}
+shown = 0; tick = 0;
+fun progress(duration, p) {
+  # Beim Wechsel des Grafiktreibers geht das erste Bild verloren, deshalb gelegentlich neu zeichnen
+  tick++;
+  if (tick % 25 == 0) {
+    logo.sprite.SetImage(logo.image);
+    for (i = 0; i < n; i++) if (i < shown) bar[i].SetImage(on); else bar[i].SetImage(off);
+  }
+  while (shown < n && shown < p * n + 1) { bar[shown].SetImage(on); shown++; }
+}
+Plymouth.SetBootProgressFunction(progress);
+msg = Sprite();  # muss außerhalb stehen, sonst verschwindet der Text mit dem Ende der Funktion
+fun message(text) {
+  img = Image.Text(text, 0.93, 0.90, 1);
+  msg.SetImage(img);
+  msg.SetPosition(cx - img.GetWidth() / 2, cy + 130, 2);
+}
+Plymouth.SetMessageFunction(message);

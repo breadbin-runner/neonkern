@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=Neonkern
+Description=Pegel-Startbild
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/neonkern
+ScriptFile=/usr/share/plymouth/themes/neonkern/neonkern.script

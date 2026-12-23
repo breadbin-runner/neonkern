@@ -1,0 +1,94 @@
+/* Neonkern: Neonpegel-Look für alle GTK3-Programme, aufgesetzt auf Adwaita dunkel */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@define-color nk_accent #00E5FF;
+@define-color nk_hot #FF2A6D;
+@define-color nk_ink #0B0714;
+@define-color nk_raised #1A1030;
+@define-color nk_view #120B22;
+@define-color nk_text #EDE6FF;
+@define-color nk_dim #9A8CC0;
+@define-color nk_line #3A2C5C;
+@define-color theme_bg_color #0B0714;
+@define-color theme_fg_color #EDE6FF;
+@define-color theme_base_color #120B22;
+@define-color theme_text_color #EDE6FF;
+@define-color theme_selected_bg_color @nk_accent;
+@define-color theme_selected_fg_color #0B0714;
+@define-color borders #3A2C5C;
+
+* { outline-color: alpha(@nk_accent, .8); outline-style: solid; outline-width: 1px; outline-offset: -3px; -gtk-outline-radius: 0; text-shadow: none; -gtk-icon-shadow: none; }
+window, .background, dialog, messagedialog, assistant { background-color: @nk_ink; color: @nk_text; }
+box, grid, stack, paned, label, frame > border { border-color: @nk_line; }
+.view, iconview, textview text, treeview.view, list, .content-view { background-color: @nk_view; color: @nk_text; }
+row { background-color: transparent; }
+row:hover { background-color: alpha(@nk_accent, .10); }
+.view:selected, .view:selected:focus, iconview:selected, row:selected, row:selected label, textview text selection, entry selection, label selection, .view text selection, flowboxchild:selected, calendar:selected {
+  background-color: @nk_accent; color: @nk_ink; }
+/* Listen haben Symbole in der Akzentfarbe. Auf vollem Grund wären sie unsichtbar. */
+treeview.view:selected, treeview.view:selected:focus { background-color: alpha(@nk_accent, .22); color: @nk_accent; }
+entry:disabled { background-color: @nk_view; color: alpha(@nk_dim, .75); }
+.dim-label, label:disabled, *:disabled { color: alpha(@nk_dim, .75); }
+
+/* Abgeschnittene Ecken oben rechts und unten links, wie in Neonpegel */
+button, combobox button, spinbutton button, infobar button, headerbar button {
+  border: none; border-radius: 0; box-shadow: none; color: @nk_text; padding: 5px 11px; min-height: 20px; background-color: transparent;
+  background-image: linear-gradient(225deg, transparent 5px, @nk_raised 5.5px), linear-gradient(45deg, transparent 5px, @nk_raised 5.5px);
+  background-size: 100% 51%; background-position: 0 0, 0 100%; background-repeat: no-repeat; transition: none; }
+button:hover, headerbar button:hover { color: @nk_accent;
+  background-image: linear-gradient(225deg, transparent 5px, @nk_line 5.5px), linear-gradient(45deg, transparent 5px, @nk_line 5.5px); }
+button:active, button:checked, button.suggested-action, headerbar button:checked, headerbar button.suggested-action, button.default { color: @nk_ink;
+  background-image: linear-gradient(225deg, transparent 5px, @nk_accent 5.5px), linear-gradient(45deg, transparent 5px, @nk_accent 5.5px); }
+button.destructive-action, headerbar button.destructive-action { color: @nk_ink;
+  background-image: linear-gradient(225deg, transparent 5px, @nk_hot 5.5px), linear-gradient(45deg, transparent 5px, @nk_hot 5.5px); }
+button:checked label, button:active label, button.suggested-action label, button.default label, button.destructive-action label, button:checked image, button:active image, button.suggested-action image { color: @nk_ink; }
+button:disabled { color: alpha(@nk_dim, .5); background-image: linear-gradient(225deg, transparent 5px, alpha(@nk_raised, .5) 5.5px), linear-gradient(45deg, transparent 5px, alpha(@nk_raised, .5) 5.5px); }
+button.flat, toolbar button, .path-bar button, tab button, .toolbar button, button.titlebutton, calendar button, modelbutton.flat { background-image: none; }
+button.flat:hover, toolbar button:hover, .toolbar button:hover, modelbutton.flat:hover { background-image: none; background-color: alpha(@nk_accent, .16); }
+toolbar button:checked, button.flat:checked, .path-bar button:checked { background-image: none; background-color: @nk_accent; color: @nk_ink; }
+
+headerbar, .titlebar:not(headerbar) { background-image: none; background-color: @nk_raised; border-radius: 0; border: none; border-bottom: 1px solid @nk_accent; box-shadow: none; color: @nk_accent; min-height: 38px; }
+headerbar .title { font-family: "JetBrains Mono"; font-weight: 800; color: @nk_accent; }
+decoration { border-radius: 0; box-shadow: 0 0 0 1px @nk_accent, 0 0 14px alpha(@nk_accent, .45); }
+decoration:backdrop { box-shadow: 0 0 0 1px @nk_line; }
+.solid-csd decoration { background-color: @nk_accent; }
+
+menubar, toolbar, .primary-toolbar, .toolbar, statusbar, actionbar > revealer > box, .inline-toolbar, searchbar > revealer > box { background-color: @nk_ink; background-image: none; border-color: @nk_line; box-shadow: none; color: @nk_text; }
+menubar > menuitem:hover { background-color: @nk_accent; color: @nk_ink; box-shadow: none; }
+menu, .menu, .context-menu, popover, popover.background { background-color: @nk_ink; border: 1px solid @nk_accent; border-radius: 0; box-shadow: none; color: @nk_text; }
+menu menuitem:hover, .menu menuitem:hover { background-color: @nk_accent; color: @nk_ink; }
+menu menuitem:hover label, menu menuitem:hover accelerator, menu menuitem:hover arrow, menu menuitem:hover check, menu menuitem:hover radio { color: @nk_ink; }
+tooltip, tooltip.background { background-color: @nk_raised; border: 1px solid @nk_accent; border-radius: 0; box-shadow: none; } tooltip * { color: @nk_text; }
+
+entry, spinbutton:not(.vertical), textview border { background-color: @nk_view; background-image: none; border: 1px solid @nk_line; border-radius: 0; box-shadow: none; color: @nk_text; caret-color: @nk_accent; min-height: 28px; }
+entry:focus, spinbutton:focus { border-color: @nk_accent; box-shadow: none; }
+entry image { color: @nk_dim; }
+check, radio { background-image: none; background-color: @nk_view; border: 1px solid @nk_dim; border-radius: 0; box-shadow: none; color: @nk_ink; } radio { border-radius: 50%; }
+check:checked, radio:checked, check:indeterminate { background-color: @nk_accent; border-color: @nk_accent; background-image: none; color: @nk_ink; }
+menu check, menu radio { border: none; background: none; color: @nk_accent; } menu check:checked, menu radio:checked { background: none; color: @nk_accent; }
+switch { border-radius: 0; border: 1px solid @nk_line; background-color: @nk_raised; background-image: none; box-shadow: none; color: transparent; }
+switch:checked { background-color: alpha(@nk_accent, .35); border-color: @nk_accent; }
+switch slider { border-radius: 0; border: none; box-shadow: none; background-image: none; background-color: @nk_dim; min-width: 22px; min-height: 18px; } switch:checked slider { background-color: @nk_accent; }
+
+/* Segmentbalken */
+progressbar trough, levelbar trough, scale trough { background-color: alpha(@nk_accent, .16); background-image: none; border: none; border-radius: 0; box-shadow: none; }
+progressbar trough, progressbar progress { min-height: 12px; }
+progressbar progress { border: none; border-radius: 0; box-shadow: none; background-color: transparent; background-image: repeating-linear-gradient(to right, @nk_accent 0, @nk_accent 6px, transparent 6px, transparent 8px); }
+scale highlight, levelbar block.filled { background-color: @nk_accent; background-image: none; border: none; border-radius: 0; }
+scale slider { background-image: none; background-color: @nk_text; border: none; border-radius: 0; box-shadow: none; min-width: 8px; min-height: 20px; }
+scrollbar { background-color: @nk_ink; border: none; } scrollbar slider { background-color: @nk_line; border-radius: 0; min-width: 6px; min-height: 6px; } scrollbar slider:hover, scrollbar slider:active { background-color: @nk_accent; }
+
+notebook, notebook > stack { background-color: @nk_ink; } notebook > header { background-color: @nk_ink; background-image: none; border-color: @nk_line; box-shadow: none; }
+notebook > header tab { background: none; border: none; box-shadow: none; color: @nk_dim; padding: 5px 12px; } notebook > header tab:hover { color: @nk_text; box-shadow: none; }
+notebook > header tab:checked { color: @nk_accent; box-shadow: inset 0 -2px @nk_accent; } notebook > header.left tab:checked { box-shadow: inset -2px 0 @nk_accent; }
+treeview.view header button { background-image: none; background-color: @nk_raised; border-bottom: 1px solid @nk_line; color: @nk_dim; font-weight: 700; padding: 4px 8px; }
+treeview.view header button:hover { color: @nk_accent; }
+.sidebar, placessidebar, .sidebar .view, .sidebar list, stacksidebar list { background-color: @nk_view; border-color: @nk_line; }
+separator, paned > separator { background-color: @nk_line; background-image: none; }
+frame > border { border-color: @nk_line; border-radius: 0; }
+infobar, infobar > revealer > box { background-color: @nk_raised; background-image: none; border-color: @nk_accent; } infobar label { color: @nk_text; }
+link, *:link, button:link { color: @nk_accent; }
+calendar { background-color: @nk_ink; border: none; color: @nk_text; font-family: "JetBrains Mono"; padding: 4px; } calendar.header { border: none; color: @nk_accent; } calendar.highlight { color: @nk_dim; } calendar:indeterminate { color: alpha(@nk_dim, .5); }
+
+/* Anmeldebildschirm */
+#login_window, #shutdown_dialog, #restart_dialog { border: 2px solid @nk_accent; border-radius: 0; background-color: alpha(@nk_ink, .96); box-shadow: 0 0 14px alpha(@nk_accent, .45); }
+#panel_window, #panel_window menubar { background-color: @nk_ink; font-family: "JetBrains Mono"; font-weight: 700; }

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install package
+Name[de]=Paket installieren
+Exec=neonkern-paket %f
+Icon=package-x-generic
+MimeType=application/vnd.debian.binary-package;application/x-deb;
+Categories=System;
+NoDisplay=true

@@ -1,0 +1,26 @@
+[Default Applications]
+inode/directory=thunar.desktop
+text/plain=org.xfce.mousepad.desktop
+text/html=org.gnome.Epiphany.desktop
+x-scheme-handler/http=org.gnome.Epiphany.desktop
+x-scheme-handler/https=org.gnome.Epiphany.desktop
+application/pdf=org.gnome.Evince.desktop
+image/jpeg=org.xfce.ristretto.desktop
+image/png=org.xfce.ristretto.desktop
+image/gif=org.xfce.ristretto.desktop
+image/webp=org.xfce.ristretto.desktop
+image/bmp=org.xfce.ristretto.desktop
+image/svg+xml=org.xfce.ristretto.desktop
+application/zip=xarchiver.desktop
+application/vnd.debian.binary-package=neonkern-paket.desktop
+application/x-deb=neonkern-paket.desktop
+application/x-7z-compressed=xarchiver.desktop
+application/x-compressed-tar=xarchiver.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=abiword.desktop
+application/msword=abiword.desktop
+application/rtf=abiword.desktop
+application/vnd.oasis.opendocument.text=abiword.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=org.gnumeric.gnumeric.desktop
+application/vnd.ms-excel=org.gnumeric.gnumeric.desktop
+application/vnd.oasis.opendocument.spreadsheet=org.gnumeric.gnumeric.desktop
+text/csv=org.gnumeric.gnumeric.desktop

@@ -1,0 +1,236 @@
+#!/usr/bin/python3
+"""Installiert Neonkern auf eine Festplatte. Läuft als root.
+
+install-backend disks                Laufwerke als JSON
+install-backend run < auftrag.json   {"disk": "/dev/sda", "mode": "all" | "beside", "user", "password", "host", "autologin"}
+                                     beside nutzt nur nicht zugeordneten Platz und lässt vorhandene Partitionen in Ruhe
+Fortschritt: Zeilen "PROZENT Text". Fehler: "FEHLER Text" und Rückgabewert 1.
+"""
+import glob, json, os, re, shutil, subprocess, sys, time
+from texte import T
+
+ROOT = "/mnt/neonkern"
+MIN_BYTES = 8 * 10**9
+ESP_TYPE = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+ESP_FREE = 20 * 10**6  # Shim und GRUB brauchen rund 5 MB
+undo = []  # Schritte, die nach einem Fehler neben Windows zurückgenommen werden
+NO_AUTOMOUNT = "/run/udev/rules.d/90-neonkern-installation.rules"
+UEFI = os.path.exists("/sys/firmware/efi")
+
+
+def sh(*cmd, inp=None, check=True):
+    r = subprocess.run(cmd, input=inp, text=True, capture_output=True, env={**os.environ, "LC_ALL": "C", "DEBIAN_FRONTEND": "noninteractive"})
+    if check and r.returncode:
+        raise RuntimeError(f"{' '.join(cmd[:4])}: {(r.stderr or r.stdout).strip()[-400:]}")
+    return r.stdout
+
+
+def step(pct, msg): print(int(pct), msg, flush=True)
+
+
+def medium_disk():
+    """Laufwerk, von dem gerade gestartet wurde. Darf nie überschrieben werden."""
+    src = sh("findmnt", "-no", "SOURCE", "/run/live/medium", check=False).strip()
+    if not src.startswith("/dev/"): return set()
+    return set(re.findall(r"^(\S+)\s+disk", sh("lsblk", "-nrso", "PATH,TYPE", src, check=False), re.M)) | {src}
+
+
+def disks():  # NAME muss in die Spaltenliste, sonst liefert lsblk die Partitionen nicht als children
+    skip, r = medium_disk(), []
+    for d in json.loads(sh("lsblk", "-Jbo", "NAME,PATH,TYPE,SIZE,MODEL,TRAN,RO,FSTYPE,PTTYPE,PARTTYPE,MOUNTPOINTS"))["blockdevices"]:
+        if d["type"] != "disk" or d["path"] in skip or d["ro"] or re.match(r"/dev/(zram|ram|fd|loop|nbd)", d["path"]) or not d["size"]: continue
+        kinds = {"ntfs": "Windows", "BitLocker": "Windows (verschlüsselt)", "ext4": "Linux", "btrfs": "Linux", "xfs": "Linux", "hfsplus": "macOS", "apfs": "macOS"}
+        # lsblk kennt frisch angelegte Dateisysteme nicht immer, deshalb direkt nachsehen
+        found = [p["fstype"] or sh("blkid", "-p", "-s", "TYPE", "-o", "value", p["path"], check=False).strip() for p in d.get("children") or [d] if (p.get("parttype") or "").lower() != ESP_TYPE]
+        what = sorted({kinds.get(f, "Daten") for f in found if f or d.get("children")})
+        r.append({"path": d["path"], "size": d["size"], "model": (d["model"] or "Festplatte").strip(), "tran": d["tran"] or "", "content": ", ".join(what), "ok": d["size"] >= MIN_BYTES, "bitlocker": "BitLocker" in found, "beside": beside(d)})
+    return r
+
+
+def free_region(disk):
+    """Größter zusammenhängender freier Bereich als (Startsektor, Sektoren), auf 1 MiB ausgerichtet."""
+    ss = int(sh("blockdev", "--getss", disk)); mib = 2**20 // ss; best = (0, 0)
+    for a, b in re.findall(r"^\d+:(\d+)B:(\d+)B:\d+B:free;", sh("parted", "-sm", disk, "unit", "B", "print", "free"), re.M):
+        start = -(-(int(a) // ss) // mib) * mib; end = (int(b) + 1) // ss // mib * mib
+        if end - start > best[1]: best = (start, end - start)
+    return best[0], best[1], ss
+
+
+def beside(d):
+    """Passt Neonkern neben das vorhandene System? {"free": Bytes, "esp": Pfad, "why": Hinderungsgrund oder leer}"""
+    r = {"free": 0, "esp": "", "why": ""}
+    if not d.get("children"): r["why"] = "Auf dieser Festplatte ist noch kein System."; return r
+    if not UEFI: r["why"] = "Das geht nur, wenn der PC per UEFI gestartet wurde. Dieser hier nutzt das alte BIOS."; return r
+    esps = [p for p in d["children"] if (p.get("parttype") or "").lower() == ESP_TYPE and p.get("fstype") == "vfat"]
+    if d.get("pttype") != "gpt" or not esps: r["why"] = "Auf dieser Festplatte fehlt eine EFI-Startpartition."; return r
+    start, count, ss = free_region(d["path"]); r["free"] = count * ss; r["esp"] = esps[0]["path"]
+    if r["free"] < MIN_BYTES: r["why"] = "Zu wenig freier Platz. Verkleinere zuerst Laufwerk C: in der Datenträgerverwaltung von Windows, am besten um 40 GB."
+    return r
+
+
+def validate(job):
+    d = next((d for d in disks() if d["path"] == job["disk"]), None)
+    if not d: raise RuntimeError("Dieses Laufwerk steht nicht zur Auswahl.")
+    if job.get("mode") not in ("all", "beside"): raise RuntimeError("Unbekannte Installationsart.")
+    if job["mode"] == "beside" and d["beside"]["why"]: raise RuntimeError(d["beside"]["why"])
+    if not d["ok"]: raise RuntimeError("Das Laufwerk ist zu klein, nötig sind 8 GB.")
+    if not re.fullmatch(r"[a-z][a-z0-9_-]{0,30}", job["user"]) or job["user"] == "neon": raise RuntimeError("Der Benutzername ist ungültig.")
+    if sh("getent", "passwd", job["user"], check=False): raise RuntimeError("Dieser Benutzername gehört schon dem System.")
+    if not re.fullmatch(r"[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?", job["host"]): raise RuntimeError("Der Rechnername ist ungültig.")
+    if len(job["password"]) < 4 or "\n" in job["password"]: raise RuntimeError("Das Passwort ist zu kurz.")
+    return d
+
+
+def release(disk):
+    """Laufwerk überall aushängen und danach in einem eigenen Mount-Bereich weiterarbeiten.
+
+    Ohne den eigenen Bereich behalten laufende Systemdienste Kopien unserer Mounts, und ein zweiter Versuch scheitert."""
+    os.makedirs("/run/udev/rules.d", exist_ok=True)
+    open(NO_AUTOMOUNT, "w").write('SUBSYSTEM=="block", ENV{UDISKS_IGNORE}="1"\n'); sh("udevadm", "control", "--reload", check=False)
+    tree = json.loads(sh("lsblk", "-Jo", "NAME,MOUNTPOINTS", disk))["blockdevices"][0]
+    for m in {m for p in [tree, *tree.get("children", [])] for m in p["mountpoints"] if m and m.startswith("/")}:
+        try: sh("umount", m)
+        except RuntimeError: raise RuntimeError(T("Die Festplatte wird noch benutzt ({}). Bitte offene Fenster schließen und nochmal versuchen.").format(m))
+    os.unshare(os.CLONE_NEWNS); sh("mount", "--make-rprivate", "/")
+
+
+def partition(disk, size):
+    """Gibt (root, efi oder None) zurück."""
+    for p in re.findall(r"^(\S+) swap", sh("lsblk", "-nrpo", "NAME,FSTYPE", disk), re.M): sh("swapoff", p, check=False)
+    for p in re.findall(r"^(\S+) part", sh("lsblk", "-nrpo", "NAME,TYPE", disk), re.M): sh("wipefs", "-af", p, check=False)
+    sh("wipefs", "-af", disk)
+    if UEFI: layout = "label: gpt\nsize=512MiB, type=U, name=EFI\ntype=L, name=Neonkern\n"
+    elif size < 2 * 2**40: layout = "label: dos\nstart=1MiB, type=83, bootable\n"  # alte BIOS starten am sichersten von MBR
+    else: layout = "label: gpt\nstart=1MiB, size=1MiB, type=21686148-6449-6E6F-744E-656564454649\ntype=L, name=Neonkern\n"
+    sh("sfdisk", "--wipe", "always", "--wipe-partitions", "always", disk, inp=layout)
+    sh("partprobe", disk, check=False); sh("udevadm", "settle", check=False); time.sleep(1)
+    parts = re.findall(r"^(\S+) part", sh("lsblk", "-nrpo", "NAME,TYPE", disk), re.M)
+    return parts[-1], parts[0] if UEFI else None
+
+
+def table(disk):
+    """Vorhandene Partitionen als {Gerät: Beschreibung}, zum Vergleich vorher/nachher."""
+    return dict(re.findall(r"^(/dev/\S+) : (.+)$", sh("sfdisk", "-d", disk), re.M))
+
+
+def check_esp(esp):
+    """EFI-Partition prüfen, ohne sie zu verändern."""
+    os.makedirs("/run/neonkern-efi", exist_ok=True); sh("mount", "-o", "ro", esp, "/run/neonkern-efi")
+    try:
+        s = os.statvfs("/run/neonkern-efi")
+        if s.f_bavail * s.f_frsize < ESP_FREE: raise RuntimeError("Auf der EFI-Startpartition sind weniger als 20 MB frei. Neonkern lässt sie deshalb unverändert.")
+        try: other = re.search(r"search\.fs_uuid (\S+)", open("/run/neonkern-efi/EFI/ubuntu/grub.cfg").read())
+        except OSError: other = None
+        if other and sh("blkid", "-U", other[1], check=False).strip(): raise RuntimeError("Auf dieser Festplatte ist schon ein Ubuntu oder Neonkern. Neonkern würde dessen Startdateien überschreiben.")
+        return os.path.exists("/run/neonkern-efi/EFI/Microsoft/Boot/bootmgfw.efi")
+    finally: sh("umount", "/run/neonkern-efi")
+
+
+def add_partition(disk):
+    """Neue Partition in den freien Bereich legen. Alle anderen müssen danach unverändert sein."""
+    before = table(disk); start, count, _ = free_region(disk)
+    sh("sfdisk", "--append", "--wipe", "never", "--wipe-partitions", "always", disk, inp=f"start={start}, size={count}, type=L, name=Neonkern\n")
+    sh("partprobe", disk, check=False); sh("udevadm", "settle", check=False); time.sleep(1)
+    after = table(disk); new = [p for p in after if p not in before]
+    if len(new) != 1 or any(after.get(p) != v for p, v in before.items()): raise RuntimeError("Die Partitionstabelle sieht nach der Änderung anders aus als erwartet. Bitte nicht weitermachen und den Rechner neu starten.")
+    undo.append(lambda: sh("sfdisk", "--delete", disk, re.search(r"(\d+)$", new[0])[1], check=False))
+    return new[0]
+
+
+def install(job):
+    d = validate(job); disk = job["disk"]; extra = job["mode"] == "beside"
+    step(1, "Festplatte wird vorbereitet")
+    release(disk)
+    if extra: efi = d["beside"]["esp"]; windows = check_esp(efi); root = add_partition(disk); room = d["beside"]["free"]
+    else: root, efi = partition(disk, d["size"]); windows = False; room = d["size"]
+    sh("mkfs.ext4", "-qF", "-L", "Neonkern", root)
+    if efi and not extra: sh("mkfs.vfat", "-F32", "-n", "EFI", efi)
+    os.makedirs(ROOT, exist_ok=True); sh("mount", root, ROOT)
+    step(4, "System wird kopiert")
+    image = "/run/live/medium/live/filesystem.squashfs"
+    p = subprocess.Popen(["unsquashfs", "-f", "-d", ROOT, "-percentage", image], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    for line in p.stdout:
+        if m := re.search(r"(\d+)", line): step(4 + int(m[1]) * .72, "System wird kopiert")
+    if p.wait(): raise RuntimeError(T("Kopieren fehlgeschlagen:") + " " + p.stderr.read()[-300:])
+    ver = os.uname().release  # gerade läuft der Kern vom Stick, und genau der kommt auf die Platte
+    shutil.copy("/run/live/medium/live/vmlinuz", f"{ROOT}/boot/vmlinuz-{ver}")
+
+    step(77, "System wird eingerichtet")
+    uuid = lambda dev: sh("blkid", "-s", "UUID", "-o", "value", dev).strip()
+    fstab = f"UUID={uuid(root)} / ext4 noatime,errors=remount-ro 0 1\n"
+    if efi:
+        os.makedirs(f"{ROOT}/boot/efi", exist_ok=True); sh("mount", efi, f"{ROOT}/boot/efi"); fstab += f"UUID={uuid(efi)} /boot/efi vfat umask=0077 0 1\n"
+    if room > 20 * 10**9:
+        sh("fallocate", "-l", "2G", f"{ROOT}/swapfile"); os.chmod(f"{ROOT}/swapfile", 0o600); sh("mkswap", f"{ROOT}/swapfile"); fstab += "/swapfile none swap sw 0 0\n"
+    open(f"{ROOT}/etc/fstab", "w").write(fstab)
+    open(f"{ROOT}/etc/hostname", "w").write(job["host"] + "\n")
+    open(f"{ROOT}/etc/hosts", "w").write(f"127.0.0.1 localhost\n127.0.1.1 {job['host']}\n::1 localhost ip6-localhost ip6-loopback\n")
+    open(f"{ROOT}/etc/machine-id", "w").close()
+    for f in ("keyboard", "locale"): shutil.copy(f"/etc/default/{f}", f"{ROOT}/etc/default/{f}")  # Sprache und Tastatur aus dem Startmenü des Sticks
+    for f in glob.glob("/etc/NetworkManager/system-connections/*") + glob.glob("/etc/netplan/90-NM-*"):  # WLAN aus dem Live-System mitnehmen
+        shutil.copy2(f, ROOT + f)
+    for m in ("proc", "sys", "dev", "run"): sh("mount", "--rbind", "--make-rslave", f"/{m}", f"{ROOT}/{m}")
+    if efi: sh("mount", "-t", "efivarfs", "efivarfs", f"{ROOT}/sys/firmware/efi/efivars", check=False)
+    ch = lambda *c, **k: sh("chroot", ROOT, *c, **k)
+    if re.fullmatch("[a-z]{2}", job.get("keyboard") or ""): ch("/usr/lib/neonkern/admin", "tastatur", job["keyboard"])
+    # Live-Benutzer und Live-Startcode entfernen, eigenes Konto anlegen
+    ch("userdel", "-rf", "neon", check=False)
+    for f in open(f"{ROOT}/usr/share/neonkern/nur-stick").read().split(): os.remove(f"{ROOT}/{f}")
+    ch("useradd", "-m", "-s", "/bin/bash", "-G", "sudo,adm,cdrom,plugdev,netdev,lpadmin,audio,video", job["user"])
+    ch("chpasswd", inp=f"{job['user']}:{job['password']}\n")
+    if job.get("autologin"): ch("/usr/lib/neonkern/admin", "autologin", job["user"])
+    ch("dpkg", "--purge", "live-boot-initramfs-tools", "live-boot")
+
+    if windows:
+        # Eigener Eintrag statt os-prober: fester Name, und Windows-Laufwerke werden beim Aktualisieren nie eingehängt
+        open(f"{ROOT}/etc/default/grub.d/windows.cfg", "w").write("GRUB_DISABLE_OS_PROBER=true\nGRUB_TIMEOUT=8\n" + ("GRUB_DEFAULT=Windows\n" if job.get("first") == "windows" else ""))
+        entry = f"{ROOT}/etc/grub.d/15_windows"
+        open(entry, "w").write(f"""#!/bin/sh
+cat <<'EOF'
+menuentry "Windows" --class windows {{
+  insmod part_gpt
+  insmod fat
+  insmod chain
+  search --no-floppy --fs-uuid --set=root {uuid(efi)}
+  chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}}
+EOF
+""")
+        os.chmod(entry, 0o755)
+        open(f"{ROOT}/etc/adjtime", "w").write("0.0 0 0.0\n0\nLOCAL\n")  # Windows stellt die Hardware-Uhr auf Ortszeit
+
+    step(82, "Startdateien werden erzeugt (dauert etwas)")
+    ch("update-initramfs", "-c", "-k", ver)
+    step(93, "Startmenü wird installiert")
+    if efi:
+        bits = open("/sys/firmware/efi/fw_platform_size").read().strip()
+        target = "x86_64-efi" if bits == "64" else "i386-efi"
+        # EFI/neonkern ist der Ordner, den auch spätere Updates von GRUB und Shim erneuern (GRUB_DISTRIBUTOR)
+        ch("grub-install", f"--target={target}", "--efi-directory=/boot/efi", "--bootloader-id=neonkern", "--no-nvram", "--recheck", *([] if bits == "64" else ["--no-uefi-secure-boot"]),
+           *(["--no-extra-removable"] if extra else []))  # EFI/BOOT gehört neben Windows dem Hersteller
+        folder = f"{ROOT}/boot/efi/EFI/"
+        if os.path.exists(folder + "neonkern/grub.cfg"):  # der signierte GRUB von Ubuntu sucht seine Einstellungen fest unter EFI/ubuntu
+            os.makedirs(folder + "ubuntu", exist_ok=True); shutil.copy(folder + "neonkern/grub.cfg", folder + "ubuntu/grub.cfg")
+        loader = r"\EFI\neonkern\shimx64.efi" if os.path.exists(folder + "neonkern/shimx64.efi") else r"\EFI\neonkern\grub" + ("x64" if bits == "64" else "ia32") + ".efi"
+        num = re.search(r"(\d+)$", efi)[1]
+        for n in re.findall(r"^Boot([0-9A-F]{4})\*? Neonkern\b", sh("efibootmgr", check=False), re.M): sh("efibootmgr", "-q", "-B", "-b", n, check=False)
+        sh("efibootmgr", "-q", "-c", "-d", disk, "-p", num, "-L", "Neonkern", "-l", loader, check=False)  # klappt das nicht, greift EFI/BOOT
+    else: ch("grub-install", "--target=i386-pc", "--recheck", disk)
+    ch("update-grub")
+    step(98, "Daten werden fertig geschrieben")
+
+
+def cleanup():
+    if os.path.exists(NO_AUTOMOUNT): os.remove(NO_AUTOMOUNT); sh("udevadm", "control", "--reload", check=False)
+    sh("sync"); sh("umount", "-R", ROOT, check=False) or sh("umount", "-Rl", ROOT, check=False)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["disks"]: print(json.dumps(disks()))
+    elif sys.argv[1:] == ["run"]:
+        try: install(json.load(sys.stdin)); cleanup(); step(100, "Fertig")
+        except Exception as e:
+            cleanup()
+            for u in reversed(undo): u()
+            print("FEHLER", " ".join(T(str(e)).split()), flush=True); sys.exit(1)
+    else: sys.exit(__doc__)

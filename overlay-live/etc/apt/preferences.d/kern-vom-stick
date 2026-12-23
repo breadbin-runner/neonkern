@@ -1,0 +1,4 @@
+# Der Kern liegt auf dem Stick im Abbild und lässt sich dort nicht erneuern. Alles andere darf neuer werden.
+Package: linux-image-* linux-modules-* linux-headers-* linux-generic* linux-tools-*
+Pin: release *
+Pin-Priority: -1

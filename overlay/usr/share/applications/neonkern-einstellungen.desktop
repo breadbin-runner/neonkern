@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Einstellungen
+Comment=Farbe, Bildschirm, Ton, Updates und Programme
+Exec=neonkern-einstellungen
+Icon=neonkern
+Categories=Settings;
+Keywords=Farbe;Auflösung;Update;Passwort;

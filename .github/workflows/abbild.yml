@@ -1,0 +1,55 @@
+name: Abbild bauen
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version, an die das Abbild gehört, zum Beispiel v1.3.0-beta.1. Leer lassen, um es nur zu bauen.
+        type: string
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+          persist-credentials: false
+      - name: Version und Übersetzung prüfen
+        run: |
+          [ -z "$TAG" ] || [ "$TAG" = "v$(cat VERSION)" ]
+          python3 pruefe-texte.py
+      - name: Platz schaffen und Werkzeuge holen
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          sudo apt-get update
+          sudo apt-get install -y debootstrap xorriso squashfs-tools grub-common mtools dosfstools mono-mcs binutils-mingw-w64-x86-64 imagemagick git wget qemu-system-x86 ovmf
+      - name: Abbild bauen
+        run: |
+          mkdir arbeit bilder
+          sudo ./bauen.sh arbeit
+      - name: Abbild in virtuellen PCs starten
+        run: sudo python3 pruefe-abbild.py arbeit/Neonkern-*.iso bilder
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder
+          path: bilder
+          retention-days: 14
+      - name: Quellcode der Pakete holen
+        if: env.TAG != ''
+        run: sudo ./04-quellen.sh arbeit/rootfs arbeit
+      - name: An die Version hängen
+        if: env.TAG != ''
+        run: |
+          cd arbeit
+          sha256sum Neonkern-* neonkern_* > SHA256SUMS.txt
+          gh release upload "$TAG" Neonkern-* neonkern_* SHA256SUMS.txt --clobber

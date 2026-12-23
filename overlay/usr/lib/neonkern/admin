@@ -1,0 +1,89 @@
+#!/bin/bash
+# Verwaltungsaufgaben, läuft als root (über pkexec oder sudo)
+set -e
+[ "$(id -u)" = 0 ] || { echo "Braucht Administratorrechte."; exit 1; }
+export DEBIAN_FRONTEND=noninteractive
+APT="-y -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
+hole() { apt-get update; apt-get install $APT "$@"; }
+HEIMNETZE="192.168.0.0/16 10.0.0.0/8 172.16.0.0/12 169.254.0.0/16"
+schluessel() { # Signaturschlüssel laden und nur übernehmen, wenn der Fingerabdruck stimmt: ADRESSE FINGERABDRUCK ZIEL
+  t=$(mktemp -d); chmod 700 "$t"; trap 'rm -rf "$t"' EXIT
+  wget -qO "$t/key" "$1" || { echo "Der Schlüssel ließ sich nicht laden. Besteht eine Internetverbindung?"; exit 1; }
+  [ "$(gpg --homedir "$t" -n -q --import --import-options import-show --with-colons "$t/key" 2>/dev/null | awk -F: '$1=="pub"{p=1} $1=="fpr"&&p{print $10; p=0}')" = "$2" ] ||
+    { echo "Der Schlüssel des Anbieters stimmt nicht. Abgebrochen."; exit 1; }
+  install -D -m 644 "$t/key" "$3"
+}
+ANTHROPIC=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
+
+case "$1" in
+  autologin)
+    f=/etc/lightdm/lightdm.conf.d/60-autologin.conf
+    if [ "$2" = - ]; then rm -f $f; else
+      id -- "$2" >/dev/null; printf '[Seat:*]\nautologin-user=%s\nautologin-session=neonkern\n' "$2" > $f; fi ;;
+  timezone)
+    timedatectl list-timezones | grep -qxF -- "$2" || { echo "Unbekannte Zeitzone"; exit 1; }
+    timedatectl set-timezone "$2" ;;
+  locale) # de oder en, gilt ab der nächsten Anmeldung
+    case "$2" in de) l=de_DE.UTF-8 ;; en) l=en_US.UTF-8 ;; *) echo "Unbekannte Sprache"; exit 1 ;; esac
+    [ ! -x /usr/lib/neonkern/stick ] || /usr/lib/neonkern/stick merken lang "$2"  # Startmenü auf dem Stick
+    printf 'LANG=%s\n' $l > /etc/default/locale; [ ! -d /run/systemd/system ] || localectl set-locale LANG=$l
+    [ ! -e /boot/grub/grub.cfg ] || LANG=$l update-grub ;;
+  tastatur) # Belegung auch für Anmeldung und Konsole
+    case "$2" in de|at|ch|gb|us) ;; *) echo "Unbekannte Belegung"; exit 1 ;; esac
+    sed -i "s/^XKBLAYOUT=.*/XKBLAYOUT=\"$2\"/" /etc/default/keyboard ;;
+  startsystem) # Welches System startet nach der Wartezeit von selbst: windows oder neonkern
+    case "$2" in windows) d=Windows ;; neonkern) d=0 ;; *) echo "Unbekanntes System"; exit 1 ;; esac
+    [ -e /etc/grub.d/15_windows ] || { echo "Neben Neonkern ist kein Windows eingerichtet."; exit 1; }
+    printf 'GRUB_DEFAULT=%s\n' $d > /etc/default/grub.d/zz-startsystem.cfg; update-grub ;;
+  paket) # Paketdatei installieren: DATEI PRÜFSUMME. Erst kopieren, dann prüfen, damit niemand die Datei dazwischen tauscht.
+    t=$(mktemp -d /var/tmp/neonkern-paket.XXXXXX); trap 'rm -rf "$t"' EXIT; cp -- "$2" "$t/paket.deb"; chmod 755 "$t"
+    [ "$(sha256sum < "$t/paket.deb" | cut -d' ' -f1)" = "$3" ] || { echo "Die Paketdatei hat sich inzwischen geändert."; exit 1; }
+    apt-get install -s "$t/paket.deb" >/dev/null 2>&1 || apt-get update
+    apt-get install $APT --reinstall --allow-downgrades "$t/paket.deb" ;;
+  freigabe) # an BENUTZER (Passwort kommt über die Standardeingabe) oder aus
+    if [ "$2" = an ]; then
+      u=$3; h=$(getent passwd -- "$u" | cut -d: -f6); [ -n "$h" ] && [ "$(id -u -- "$u")" -ge 1000 ] || { echo "Unbekannter Benutzer"; exit 1; }
+      n=Austausch; grep -q '^LANG=en' /etc/default/locale && n=Exchange
+      install -d -o "$u" -g "$(id -g -- "$u")" "$h/$n"
+      sed -e "s|@BENUTZER@|$u|g; s|@ORDNER@|$h/$n|g; s|@NAME@|$n|g" /usr/share/neonkern/smb.conf > /etc/samba/smb.conf
+      IFS= read -r p; printf '%s\n%s\n' "$p" "$p" | smbpasswd -s -a "$u" >/dev/null
+      cp /usr/share/neonkern/smb.service /etc/avahi/services/neonkern-smb.service
+      systemctl enable smbd wsdd-server; systemctl restart smbd wsdd-server
+      for r in $HEIMNETZE; do ufw allow proto tcp from $r to any port 445,5357 comment Neonkern-Freigabe; ufw allow proto udp from $r to any port 3702 comment Neonkern-Freigabe; done
+    else
+      rm -f /etc/avahi/services/neonkern-smb.service; systemctl disable --now smbd wsdd-server || true
+      for r in $HEIMNETZE; do ufw delete allow proto tcp from $r to any port 445,5357 || true; ufw delete allow proto udp from $r to any port 3702 || true; done
+    fi >/dev/null ;;
+  update) apt-get update; apt-get $APT full-upgrade; apt-get -y autoremove --purge; apt-get clean ;;
+  install)
+    case "$2" in
+      firefox)
+        # Ablauf laut Mozilla: Schlüssel prüfen, eigene Paketquelle, Vorrang vor dem Ubuntu-Snap-Platzhalter
+        k=/etc/apt/keyrings/packages.mozilla.org.asc
+        schluessel https://packages.mozilla.org/apt/repo-signing-key.gpg 35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3 $k
+        echo "deb [signed-by=$k] https://packages.mozilla.org/apt mozilla main" > /etc/apt/sources.list.d/mozilla.list
+        printf 'Package: firefox*\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' > /etc/apt/preferences.d/mozilla
+        hole firefox firefox-l10n-de ;;
+      claude)
+        k=/usr/share/keyrings/claude-desktop-archive-keyring.asc
+        schluessel https://downloads.claude.ai/claude-desktop/key.asc $ANTHROPIC $k
+        echo "deb [arch=amd64,arm64 signed-by=$k] https://downloads.claude.ai/claude-desktop/apt/stable stable main" > /etc/apt/sources.list.d/claude-desktop.list
+        hole claude-desktop ;;
+      claude-code)
+        k=/etc/apt/keyrings/claude-code.asc
+        schluessel https://downloads.claude.ai/keys/claude-code.asc $ANTHROPIC $k
+        echo "deb [signed-by=$k] https://downloads.claude.ai/claude-code/apt/stable stable main" > /etc/apt/sources.list.d/claude-code.list
+        hole claude-code ;;
+      libreoffice) hole libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3 libreoffice-l10n-de ;;
+      vlc) hole vlc ;;
+      gimp) hole gimp ;;
+      claws-mail) hole claws-mail claws-mail-i18n ;;
+      audacious) hole audacious ;;
+      transmission) hole transmission-gtk ;;
+      gufw) hole gufw ;;
+      hplip) hole hplip ;;
+      broadcom) hole b43-fwcutter firmware-b43-installer; modprobe b43 || true ;;
+      *) echo "Unbekanntes Programm: $2"; exit 1 ;;
+    esac ;;
+  *) echo "Unbekannter Auftrag: $1"; exit 1 ;;
+esac

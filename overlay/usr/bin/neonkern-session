@@ -1,0 +1,13 @@
+#!/bin/sh
+# Startet die Neonkern-Oberfläche (aufgerufen von LightDM)
+export XDG_CURRENT_DESKTOP=Neonkern XDG_SESSION_DESKTOP=neonkern DESKTOP_SESSION=neonkern
+export GTK_OVERLAY_SCROLLING=0 QT_QPA_PLATFORMTHEME=gtk3
+# WebKit vor 2.54 stürzt ohne AVX ab, sobald eine Seite WebAssembly länger rechnen lässt (webkit.org/b/306004).
+# Ohne die beiden Stufenwechsel läuft WebAssembly etwas langsamer, aber stabil.
+if ! grep -qw avx /proc/cpuinfo && dpkg --compare-versions "$(dpkg-query -W -f '${Version}' libjavascriptcoregtk-6.0-1)" lt 2.54; then
+  export JSC_useWasmOSR=false JSC_useBBQTierUpChecks=false
+  dbus-update-activation-environment --systemd JSC_useWasmOSR JSC_useBBQTierUpChecks
+fi
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP GTK_OVERLAY_SCROLLING QT_QPA_PLATFORMTHEME
+xdg-user-dirs-update
+exec openbox --config-file /etc/xdg/neonkern/rc.xml --startup /usr/lib/neonkern/autostart

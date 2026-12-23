@@ -1,0 +1,20 @@
+linux-image-generic linux-firmware-minimal linux-firmware-amd-graphics linux-firmware-amd-misc linux-firmware-broadcom-wireless
+linux-firmware-intel-graphics linux-firmware-intel-misc linux-firmware-intel-wireless linux-firmware-marvell-wireless linux-firmware-mediatek
+linux-firmware-misc linux-firmware-nvidia-graphics linux-firmware-qualcomm-wireless linux-firmware-realtek
+initramfs-tools zstd live-boot live-boot-initramfs-tools
+grub2-common grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin grub-efi-amd64-signed shim-signed efibootmgr os-prober memtest86+
+fdisk parted gpg dosfstools e2fsprogs ntfs-3g exfatprogs squashfs-tools gnome-disk-utility
+systemd systemd-sysv systemd-resolved systemd-timesyncd dbus-user-session libpam-systemd polkitd pkexec sudo locales tzdata console-setup keyboard-configuration kbd udev
+systemd-zram-generator less nano curl wget usbutils pciutils unattended-upgrades apt-utils bash-completion htop ufw
+network-manager wpasupplicant network-manager-gnome iw rfkill wireless-regdb iputils-ping avahi-daemon libnss-mdns
+bluez blueman libspa-0.2-bluetooth
+pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils alsa-ucm-conf pulseaudio-utils python3-pulsectl firmware-sof-signed rtkit
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-fbdev xserver-xorg-video-vesa xserver-xorg-video-radeon xserver-xorg-video-amdgpu xserver-xorg-video-nouveau xserver-xorg-video-intel xserver-xorg-video-vmware xserver-xorg-video-qxl
+xcape xss-lock file at-spi2-core x11-xserver-utils x11-utils x11-xkb-utils xdg-utils xdg-user-dirs xdg-desktop-portal-gtk libgl1-mesa-dri mesa-va-drivers i965-va-driver intel-media-va-driver
+lightdm lightdm-gtk-greeter openbox picom dunst libnotify-bin python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-wnck-3.0 mate-polkit xclip brightnessctl gnome-keyring libpam-gnome-keyring librsvg2-common plymouth plymouth-label
+thunar thunar-volman thunar-archive-plugin tumbler gvfs gvfs-backends gvfs-fuse xarchiver 7zip unzip zip
+mousepad xfce4-terminal ristretto mpv evince galculator abiword gnumeric xfce4-taskmanager epiphany-browser simple-scan
+system-config-printer cups cups-client cups-filters ipp-usb foomatic-db-compressed-ppds printer-driver-gutenprint
+gstreamer1.0-plugins-good gstreamer1.0-libav gstreamer1.0-pulseaudio
+fonts-jetbrains-mono fonts-inter fonts-liberation2 fonts-crosextra-carlito fonts-noto-color-emoji
+language-pack-de language-pack-gnome-de hunspell-de-de adwaita-icon-theme

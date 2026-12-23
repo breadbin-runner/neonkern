@@ -1,0 +1,11 @@
+#!/bin/sh
+/usr/lib/neonkern/apply.py session
+/usr/libexec/polkit-mate-authentication-agent-1 &
+xss-lock -- dm-tool lock &
+xcape -e 'Super_L=Alt_L|F1' &
+[ ! -x /usr/lib/neonkern/stick ] || /usr/lib/neonkern/stick start &
+# Oberfläche nach einem Absturz neu starten, aber nicht endlos im Kreis
+n=0
+while pgrep -u "$(id -u)" -x openbox >/dev/null && [ $n -lt 20 ]; do
+  /usr/lib/neonkern/shell.py; n=$((n+1)); sleep 1
+done &

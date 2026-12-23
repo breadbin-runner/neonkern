@@ -1,0 +1,81 @@
+NEONKERN, C64 COMMAND EDITION
+
+DEUTSCH
+
+Neonkern ist freie Software. Du darfst sie nutzen, ändern und
+weitergeben, und zwar nach den Bedingungen der GNU General Public
+License in Version 2 oder jeder neueren Version. Neonkern kommt ohne
+jede Gewähr. Den vollen Text der Lizenz findest du unter
+/usr/share/common-licenses/GPL-2.
+
+Copyright 2026 Breadbin Runner
+Quellcode: https://github.com/breadbin-runner/neonkern
+
+Knips ist ein Nachbau der gleichnamigen Mac-App von Breadbin Runner. Die
+Mac-App und ihr Symbol wurden mit Codex von OpenAI erstellt, der Code von
+Neonkern mit Claude von Anthropic.
+
+Fremde Teile im Paket neonkern
+- Symbole: Lucide, ISC-Lizenz, Text unter
+  /usr/share/neonkern/icons/LICENSE
+- Schrift im C64-Bildschirm: Press Start 2P von CodeMan38, SIL Open Font
+  License, unter neuem Namen, Text unter
+  /usr/share/fonts/truetype/neonkern/OFL.txt
+
+Alle übrigen Programme
+Das System besteht aus unveränderten Paketen von Ubuntu 24.04 und aus
+Cyberpunk C64 Command Modern. Für jedes Paket gilt seine eigene Lizenz,
+du findest sie unter /usr/share/doc/PAKET/copyright. Der Quellcode der
+Pakete im Abbild liegt bei jeder Ausgabe auf GitHub gleich neben dem
+Abbild. Den Quellcode von C64 Command findest du unter
+https://github.com/breadbin-runner/cyberpunk-c64-command-modern
+
+Einige Pakete enthalten Firmware für WLAN, Grafik, Ton und Prozessoren.
+Ihre Hersteller erlauben die Weitergabe, liefern aber keinen Quellcode.
+Das betrifft linux-firmware, intel-microcode, amd64-microcode und
+firmware-sof-signed.
+
+Marken
+Neonkern ist ein unabhängiges Fanprojekt. Es stammt nicht von Canonical,
+Commodore, Ultimate oder Microsoft und wird von ihnen auch nicht
+unterstützt. Ubuntu ist eine Marke von Canonical, Windows eine Marke von
+Microsoft. Alle Namen gehören ihren Inhabern.
+
+
+ENGLISH
+
+Neonkern is free software. You may use, change and share it under the
+terms of the GNU General Public License, either version 2 or any later
+version. Neonkern comes with no warranty. You will find the full licence
+text in /usr/share/common-licenses/GPL-2.
+
+Copyright 2026 Breadbin Runner
+Source code: https://github.com/breadbin-runner/neonkern
+
+Knips is a remake of the Mac app of the same name by Breadbin Runner. The
+Mac app and its icon were made with Codex by OpenAI, the code of Neonkern
+with Claude by Anthropic.
+
+Third-party parts in the neonkern package
+- Icons: Lucide, ISC licence, text in /usr/share/neonkern/icons/LICENSE
+- Font on the C64 screen: Press Start 2P by CodeMan38, SIL Open Font
+  License, renamed, text in /usr/share/fonts/truetype/neonkern/OFL.txt
+
+All other programs
+The system consists of unmodified packages from Ubuntu 24.04 and
+Cyberpunk C64 Command Modern. Each package has its own licence, which
+you will find in /usr/share/doc/PACKAGE/copyright. The source code of
+the packages in the image is published on GitHub with every release,
+right next to the image. The source code of C64 Command is at
+https://github.com/breadbin-runner/cyberpunk-c64-command-modern
+
+Some packages contain firmware for Wi-Fi, graphics, sound and
+processors. The manufacturers allow it to be shared but do not provide
+source code. This applies to linux-firmware, intel-microcode,
+amd64-microcode and firmware-sof-signed.
+
+Trademarks
+Neonkern is an independent fan project. It is not made or endorsed by
+Canonical, Commodore, Ultimate or Microsoft. Ubuntu is a trademark of
+Canonical, Windows is a trademark of Microsoft. All names belong to
+their owners.

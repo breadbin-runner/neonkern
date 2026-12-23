@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Knips
+Comment=Screenshots straight to the clipboard
+Comment[de]=Bildschirmfotos direkt in die Zwischenablage
+Exec=neonkern-knips
+Icon=knips
+Categories=Utility;GTK;
+Keywords=screenshot;bildschirmfoto;camera;kamera;
+StartupNotify=false

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Update C64 Command
+Name[de]=C64 Command aktualisieren
+Exec=neonkern-c64
+Icon=cyberpunk-c64-command
+Categories=System;
+NoDisplay=true

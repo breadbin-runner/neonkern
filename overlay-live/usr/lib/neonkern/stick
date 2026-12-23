@@ -1,0 +1,25 @@
+#!/bin/bash
+# Was nur beim Start vom Stick anfällt.
+# stick start              nach dem Anmelden: Bereich DATEN einbinden, Installer öffnen, wenn das Startmenü es will
+# stick merken NAME WERT   Vorgabe fürs Startmenü auf dem Stick ablegen (als root), leerer WERT löscht sie
+S=/usr/lib/neonkern/stick; an() { grep -qw "$1" /proc/cmdline; }
+case "$1" in
+  start)
+    if [ -d /run/live/persistence ]; then
+      sudo -n $S merken standard portabel
+      # Eine im Startmenü gewählte Sprache gilt auch beim nächsten Mal, außer sie wurde seitdem in den Einstellungen geändert
+      for x in $(cat /proc/cmdline); do case $x in neonkern.lang=*) grep -q "^LANG=${x#*=}" /etc/default/locale && sudo -n $S merken lang "${x#*=}" ;; esac; done
+      d=$(lsblk -ndo PKNAME "$(findmnt -no SOURCE /run/live/medium)"); udisksctl mount -b "$(lsblk -nrpo PATH,LABEL "/dev/$d" | awk '$2 ~ /^DAT(EN|A)$/ {print $1}')" >/dev/null
+    fi
+    # Das Programm für Windows hat dafür einen Starteintrag angelegt. Gebraucht wird er nur einmal.
+    for n in $(efibootmgr 2>/dev/null | sed -n 's/^Boot\([0-9A-F]\{4\}\).*Neonkern-Stick.*/\1/p'); do sudo -n efibootmgr -q -B -b $n; done
+    if an neonkern.installieren; then sudo -n $S merken auto ""; exec neonkern-installieren; fi ;;
+  merken)
+    [ "$2" != lang ] || { mkdir -p /var/lib/neonkern; echo "$3" > /var/lib/neonkern/startsprache; }
+    d=$(lsblk -ndo PKNAME "$(findmnt -no SOURCE /run/live/medium)" 2>/dev/null); [ -n "$d" ] || exit 0  # CD oder schon abgezogen
+    p=$(lsblk -nrpo PATH,FSTYPE,LABEL "/dev/$d" | awk '$2 == "vfat" && $3 == "NEONKERN" {print $1}'); m=/run/neonkern-stick; f=$m/neonkern.cfg
+    [ -b "$p" ] && mkdir -p $m && mount "$p" $m || exit 0
+    n="$(grep -v "^set $2=" $f 2>/dev/null; [ -z "$3" ] || echo "set $2=$3")"
+    [ "$n" = "$(cat $f 2>/dev/null)" ] || printf '%s\n' "$n" > $f
+    umount $m ;;
+esac

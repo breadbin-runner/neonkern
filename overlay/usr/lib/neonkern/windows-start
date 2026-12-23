@@ -1,0 +1,5 @@
+#!/bin/sh
+# Einmalig Windows über die Firmware starten. Anders als der Weg über GRUB ändert das für BitLocker nichts.
+n=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} Windows Boot Manager.*/\1/p' | head -1)
+[ -n "$n" ] || { echo "Kein Windows-Eintrag gefunden."; exit 1; }
+efibootmgr -q -n "$n" && systemctl reboot

@@ -1,0 +1,27 @@
+# Handbücher, fremde Sprachen und Firmware für ganz neue Karten weglassen; gilt auch für spätere Updates
+path-exclude=/usr/share/doc/*
+path-include=/usr/share/doc/*/copyright
+path-include=/usr/share/doc/*/*[Ll][Ii][Cc][Ee][Nn][CcSs][Ee]*
+path-include=/usr/share/doc/*/NOTICE*
+path-exclude=/usr/share/man/*
+path-exclude=/usr/share/info/*
+path-exclude=/usr/share/help/*
+path-include=/usr/share/help/C/*
+path-include=/usr/share/help/de/*
+path-exclude=/usr/share/locale/*
+path-include=/usr/share/locale/locale.alias
+path-include=/usr/share/locale/de/*
+path-include=/usr/share/locale/en*/*
+path-exclude=/usr/share/gtk-doc/*
+path-exclude=/usr/lib/firmware/nvidia/*/gsp/*
+# Neonkern ist kein Ubuntu und trägt deshalb auch keine Logos und keinen Willkommenstext davon
+path-exclude=/usr/share/plymouth/ubuntu-logo.png
+path-exclude=/usr/share/plymouth/themes/spinner/watermark.png
+path-exclude=/usr/share/plymouth/themes/ubuntu-text/*
+path-exclude=/usr/share/pixmaps/ubuntu-logo*
+path-exclude=/usr/share/icons/ubuntu-mono-*
+path-exclude=/usr/share/icons/Humanity*
+path-exclude=/usr/share/lightdm/lightdm-gtk-greeter.conf.d/01_ubuntu.conf
+path-exclude=/etc/update-motd.d/*
+path-exclude=/etc/lsb-release
+path-exclude=/etc/legal

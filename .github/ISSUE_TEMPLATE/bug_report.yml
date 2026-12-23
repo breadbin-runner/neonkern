@@ -1,0 +1,62 @@
+name: "Fehler melden / Report a bug"
+description: "Fehler in Neonkern melden / Report a bug in Neonkern"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Achtung: Dieser Bericht ist öffentlich. / Warning: This report is public.**
+
+        - Deutsch oder Englisch verwenden. / Write in German or English.
+        - Keine Passwörter, WLAN-Namen oder privaten Dateien in Berichten oder Bildern. / No passwords, Wi-Fi names or private files in reports or pictures.
+        - Fehler in C64 Command bitte [dort melden](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/issues). / Please report bugs in C64 Command [over there](https://github.com/breadbin-runner/cyberpunk-c64-command-modern/issues).
+
+  - type: input
+    id: version
+    attributes:
+      label: "Version von Neonkern / Neonkern version"
+      description: "Steht unter Einstellungen → System / Shown in Settings → System"
+      placeholder: "1.3 Beta 1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: start
+    attributes:
+      label: "So läuft Neonkern / How Neonkern runs"
+      options:
+        - "Ausprobieren vom Stick / Try it out from the stick"
+        - "Portabel vom Stick / Portable from the stick"
+        - "Installiert neben Windows / Installed next to Windows"
+        - "Installiert, allein auf der Festplatte / Installed, alone on the disk"
+        - "Es startet gar nicht / It does not start at all"
+        - "Neonkern.exe unter Windows / Neonkern.exe in Windows"
+    validations:
+      required: true
+
+  - type: input
+    id: pc
+    attributes:
+      label: "PC-Modell / PC model"
+      description: "Bei Problemen mit WLAN, Bild oder Ton auch den Chip nennen, falls bekannt. / For Wi-Fi, picture or sound problems also name the chip, if you know it."
+      placeholder: "Lenovo ThinkPad T430"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Schritte bis zum Fehler / Steps to reproduce"
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Was ist passiert, was hast du erwartet? / What happened, what did you expect?"
+      description: "Eine Fehlermeldung bitte im Wortlaut. Ein Foto vom Bildschirm hilft oft. / Please quote error messages exactly. A photo of the screen often helps."
+    validations:
+      required: true

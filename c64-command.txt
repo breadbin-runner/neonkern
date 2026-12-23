@@ -1,0 +1,2 @@
+https://github.com/breadbin-runner/cyberpunk-c64-command-modern/releases/download/v4.0.0-beta.1/Cyberpunk-C64-Command-Modern-4.0.0-beta.1-Linux-x64.deb
+1cabbddb0ac1ba3ab6b443cbec24510a73ac17917f0338d9784c6242964488b4

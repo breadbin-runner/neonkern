@@ -1,0 +1,6 @@
+#!/bin/sh
+# Werkzeuge in die Startumgebung legen, mit denen sich der Stick beim ersten portablen Start vorbereitet
+[ "$1" != prereqs ] || exit 0
+. /usr/share/initramfs-tools/hook-functions
+for p in sfdisk partx blkid mkfs.exfat mkfs.ext4 e2fsck; do copy_exec "$(command -v $p)" /sbin; done
+mkdir -p "$DESTDIR/etc"; cp /etc/mke2fs.conf "$DESTDIR/etc/"

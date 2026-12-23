@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="neonkern" name="Neonkern" version="1.0">
+  <author>Neonkern</author><description>Neonpegel-Farben</description>
+  <style name="text" foreground="#EDE6FF" background="#120B22"/>
+  <style name="selection" foreground="#0B0714" background="#00E5FF"/>
+  <style name="cursor" foreground="#00E5FF"/>
+  <style name="current-line" background="#1A1030"/>
+  <style name="line-numbers" foreground="#9A8CC0" background="#0B0714"/>
+  <style name="bracket-match" foreground="#0B0714" background="#FCEE0A"/>
+  <style name="search-match" foreground="#0B0714" background="#FCEE0A"/>
+  <style name="def:comment" foreground="#9A8CC0" italic="true"/>
+  <style name="def:string" foreground="#39FF7A"/>
+  <style name="def:constant" foreground="#B47CFF"/>
+  <style name="def:keyword" foreground="#FF2A8A" bold="true"/>
+  <style name="def:type" foreground="#00E5FF"/>
+  <style name="def:function" foreground="#00E5FF"/>
+  <style name="def:preprocessor" foreground="#FCEE0A"/>
+  <style name="def:error" foreground="#FF2A6D" underline="true"/>
+</style-scheme>

@@ -1,0 +1,2 @@
+// Die Pakete kommen von Ubuntu. Der Name steht hier fest, weil sich das System selbst Neonkern nennt.
+Unattended-Upgrade::Allowed-Origins { "Ubuntu:noble"; "Ubuntu:noble-security"; };

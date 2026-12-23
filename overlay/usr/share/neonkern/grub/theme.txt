@@ -1,0 +1,19 @@
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0B0714"
+terminal-font: "JetBrains Mono Bold 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
++ boot_menu {
+  left = 14%  width = 72%  top = 34%  height = 38%
+  item_font = "JetBrains Mono Bold 18"
+  item_color = "#EDE6FF"
+  selected_item_color = "#0B0714"
+  selected_item_pixmap_style = "sel_*.png"
+  item_height = 38  item_padding = 14  item_spacing = 6
+  scrollbar = false
+}
++ label { left = 14% top = 86% width = 72% align = "left" font = "JetBrains Mono Bold 14" color = "#9A8CC0" id = "__timeout__" text = "Startet in %d Sekunden" }
