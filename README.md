@@ -96,7 +96,10 @@ Das geht mit Windows 10 und 11 auf PCs, die per UEFI starten. Das sind die meist
 **Der Hintergrund spielt mit.** Läuft Musik, schlagen die Pegel auf dem Schreibtisch im Takt aus. Du hast fünf Neonfarben zur Auswahl, und C64 Command übernimmt sie gleich mit.
 
 <p align="center">
-  <a href=".github/images/de-farben.png"><img src=".github/images/de-farben.png" width="780" alt="Neonkern mit C64 Command in den Farben Cyan, Magenta, Gelb, Grün und Violett"></a>
+  <a href=".github/images/de-schreibtisch.png"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/de-schreibtisch.png">
+    <img src=".github/images/de-farben.png" width="780" alt="Neonkern mit C64 Command in den Farben Cyan, Magenta, Gelb, Grün und Violett">
+  </picture></a>
 </p>
 
 **C64 Command ist eingebaut.** Ein Klick auf dem Schreibtisch, und du steuerst deinen C64 Ultimate. Neue Versionen lädt ein C64-Bildschirm von GitHub, vom USB-Stick oder aus dem Download-Ordner, auch ältere. Im **C64-Modus** startet die App nach dem Anmelden gleich im Vollbild.
@@ -275,7 +278,10 @@ This works with Windows 10 and 11 on PCs that start through UEFI. That is most o
 **The background plays along.** When music is playing, the level meters on the desktop move to the beat. You can choose from five neon colours, and C64 Command follows your choice.
 
 <p align="center">
-  <a href=".github/images/en-farben.png"><img src=".github/images/en-farben.png" width="780" alt="Neonkern with C64 Command in cyan, magenta, yellow, green and violet"></a>
+  <a href=".github/images/en-schreibtisch.png"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/en-schreibtisch.png">
+    <img src=".github/images/en-farben.png" width="780" alt="Neonkern with C64 Command in cyan, magenta, yellow, green and violet">
+  </picture></a>
 </p>
 
 **C64 Command is built in.** One click on the desktop and you control your C64 Ultimate. A C64 screen loads new versions from GitHub, from a USB stick or from your Downloads folder, and older ones too. In **C64 mode** the app starts full screen right after you log in.
