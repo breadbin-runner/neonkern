@@ -52,12 +52,12 @@ Der PC braucht einen 64-Bit-Prozessor von Intel oder AMD und mindestens 1 GB Arb
 
 | Dein Computer | Programm | So geht es |
 | --- | --- | --- |
-| Windows, Mac, Linux | [balenaEtcher](https://etcher.balena.io) | Abbild wählen, Stick wählen, starten. Damit sind unsere Test-Sticks entstanden. |
+| Windows, Mac, Linux | [balenaEtcher](https://etcher.balena.io) | Abbild wählen, Stick wählen, starten. **Unsere Empfehlung.** |
 | Windows | [Rufus](https://rufus.ie/de/) | Fragt Rufus nach dem Modus, nimm **DD**. Im anderen Modus fehlt der Platz für den portablen Betrieb. |
 | Windows, Mac, Linux | [Raspberry Pi Imager](https://www.raspberrypi.com/software/) | Wähle in der Liste der Systeme ganz unten ein eigenes Abbild. |
 | Linux und Neonkern | **Laufwerke** (GNOME Disks) | Stick auswählen, dann im Menü **Laufwerksabbild wiederherstellen …** |
 
-Die ISO nur zu entpacken oder auf den Stick zu kopieren reicht nicht. Ist der Stick fertig, zeigen Windows und Mac darauf das kleine Laufwerk **NEONKERN** mit dem Programm für Windows und einer Kurzanleitung.
+Geprüft ist Neonkern bisher mit balenaEtcher. Klappt es bei dir mit einem anderen Programm, freuen wir uns über eine kurze [Rückmeldung](https://github.com/breadbin-runner/neonkern/issues). Die ISO nur zu entpacken oder auf den Stick zu kopieren reicht nicht. Ist der Stick fertig, zeigen Windows und Mac darauf das kleine Laufwerk **NEONKERN** mit dem Programm für Windows und einer Kurzanleitung.
 
 ### Vom Stick starten
 
@@ -229,12 +229,12 @@ Your PC needs a 64-bit Intel or AMD processor and at least 1 GB of memory. For b
 
 | Your computer | Program | How it works |
 | --- | --- | --- |
-| Windows, Mac, Linux | [balenaEtcher](https://etcher.balena.io) | Pick the image, pick the stick, start. We made our own test sticks with it. |
+| Windows, Mac, Linux | [balenaEtcher](https://etcher.balena.io) | Pick the image, pick the stick, start. **Our recommendation.** |
 | Windows | [Rufus](https://rufus.ie/en/) | When Rufus asks for the mode, choose **DD**. The other mode leaves no room for portable use. |
 | Windows, Mac, Linux | [Raspberry Pi Imager](https://www.raspberrypi.com/software/) | Choose a custom image at the very end of the list of systems. |
 | Linux and Neonkern | **Drives** (GNOME Disks) | Select the stick, then **Restore Disk Image…** in the menu |
 
-Unpacking the ISO or copying it to the stick is not enough. Once the stick is ready, Windows and Mac show a small drive called **NEONKERN** with the program for Windows and a short guide.
+So far we have tested Neonkern with balenaEtcher. If another program works for you, please [let us know](https://github.com/breadbin-runner/neonkern/issues). Unpacking the ISO or copying it to the stick is not enough. Once the stick is ready, Windows and Mac show a small drive called **NEONKERN** with the program for Windows and a short guide.
 
 ### Start from the stick
 

@@ -2,6 +2,8 @@
 # Pakete ins Grundsystem installieren
 set -e
 R=${1:?rootfs}; H=$(dirname "$(readlink -f "$0")")
+# Beim erneuten Bauen stört, was nur auf den Stick gehört, zum Beispiel die Sperre für neue Kerne
+[ ! -e $R/usr/share/neonkern/nur-stick ] || (cd $R; xargs rm -f < usr/share/neonkern/nur-stick)
 cat > $R/etc/apt/sources.list <<S
 deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
 deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
