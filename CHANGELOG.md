@@ -10,6 +10,7 @@ Die erste öffentliche Ausgabe von Neonkern.
 - Neonkern trägt überall seinen eigenen Namen. Logos und Begrüßungstexte von Ubuntu sind nicht mehr dabei.
 - Updates für den Startvorgang landen immer in demselben Ordner und legen keinen zweiten Starteintrag an.
 - Der Installer bietet „Neben Windows installieren“ nur noch an, wenn auf der Festplatte schon ein System ist.
+- Der portable Stick merkt sich die Sprache, die du im Startmenü wählst.
 
 *The first public release of Neonkern.*
 
@@ -19,3 +20,4 @@ Die erste öffentliche Ausgabe von Neonkern.
 - *Neonkern uses its own name everywhere. Ubuntu logos and greetings are gone.*
 - *Boot updates always go to the same folder and no longer add a second boot entry.*
 - *The installer only offers “Install next to Windows” if there is already a system on the disk.*
+- *The portable stick remembers the language you choose in the start menu.*

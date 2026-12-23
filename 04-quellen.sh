@@ -20,12 +20,13 @@ for f in sorted(os.listdir(q + "/src")): teile[f.split("_")[0]].append(f)
 fehlt = {l.split("=")[0] for l in open(q + "/liste")} - set(teile)
 if fehlt: sys.exit(f"Ohne Quellcode: {sorted(fehlt)}")
 n, voll, t = 0, 9e9, None
+def root(i): i.uid = i.gid = 0; i.uname = i.gname = "root"; return i
 for name, dateien in teile.items():
     size = sum(os.path.getsize(f"{q}/src/{f}") + 1024 for f in dateien)
     if voll + size > 1.9e9:
         if t: t.close()
         n += 1; voll = 0; t = tarfile.open(f"{ziel}-source-{n}.tar", "w")
     voll += size
-    for f in dateien: t.add(f"{q}/src/{f}", f"source/{f}", filter=lambda i: i.replace(uid=0, gid=0, uname="root", gname="root"))
+    for f in dateien: t.add(f"{q}/src/{f}", f"source/{f}", filter=root)
 t.close(); print(len(teile), "Quellpakete in", n, "Archiven")
 P
