@@ -39,7 +39,7 @@ Die Oberfläche ist in Python mit GTK 3 geschrieben: `shell.py` zeichnet Schreib
 ## Neue Ausgabe
 
 1. Versionsnummer in `VERSION` ändern und `CHANGELOG.md` ergänzen. Die Links in `README.md` zeigen auf die Version.
-2. Auf GitHub eine Version mit dem Namen `v` plus Versionsnummer veröffentlichen, zum Beispiel `v1.3.0-beta.1`. Eine Beta wird als **Pre-release** markiert.
+2. Auf GitHub eine Version mit dem Namen `v` plus Versionsnummer veröffentlichen, zum Beispiel `v1.3.0-beta.2`. Eine Beta wird als **Pre-release** markiert.
 3. GitHub baut das Abbild, startet es zur Probe in zwei virtuellen PCs und hängt es mit Update-Paket, Quellcode und Prüfsummen an die Version.
 
 Installierte Systeme finden die neue Version von selbst. Eine Beta wird nur dort angeboten, wo schon eine Beta läuft.

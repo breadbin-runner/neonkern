@@ -15,7 +15,7 @@ body:
     attributes:
       label: "Version von Neonkern / Neonkern version"
       description: "Steht unter Einstellungen → System / Shown in Settings → System"
-      placeholder: "1.3 Beta 1"
+      placeholder: "1.3 Beta 2"
     validations:
       required: true
 
@@ -37,10 +37,16 @@ body:
     id: pc
     attributes:
       label: "PC-Modell / PC model"
-      description: "Bei Problemen mit WLAN, Bild oder Ton auch den Chip nennen, falls bekannt. / For Wi-Fi, picture or sound problems also name the chip, if you know it."
       placeholder: "Lenovo ThinkPad T430"
     validations:
       required: true
+
+  - type: textarea
+    id: check
+    attributes:
+      label: "Bericht vom Systemcheck / System check report"
+      description: "Startmenü → Systemcheck → Bericht kopieren, dann hier einfügen. Schau ihn vorher kurz durch. / Start menu → System check → Copy report, then paste it here. Have a quick look at it first."
+      render: text
 
   - type: textarea
     id: steps

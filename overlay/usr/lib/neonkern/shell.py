@@ -23,7 +23,7 @@ APPS = [  # Desktop-Datei, Name im Menü, Symbol
     ("simple-scan", "Scannen", "scan"), ("system-config-printer", "Drucker", "printer"),
     ("blueman-manager", "Bluetooth", "bluetooth"), ("org.gnome.DiskUtility", "Laufwerke", "hard-drive"),
     ("xarchiver", "Archive", "archive"), ("xfce4-taskmanager", "Prozesse", "activity"),
-    ("xfce4-terminal", "Terminal", "terminal"), ("neonkern-einstellungen", "Einstellungen", "settings")]
+    ("xfce4-terminal", "Terminal", "terminal"), ("neonkern-check", "Systemcheck", "stethoscope"), ("neonkern-einstellungen", "Einstellungen", "settings")]
 HIDDEN = {"nm-applet", "nm-connection-editor", "blueman-adapters", "htop", "openbox", "picom", "neonkern-installieren", "neonkern-paket", "neonkern-c64", "xfce4-screenshooter",
           "org.xfce.mousepad-settings", "thunar-bulk-rename", "thunar-settings", "thunar-volman-settings",
           "xfce4-terminal-settings", "python3.12", "gcr-prompter", "gcr-viewer", "xdg-desktop-portal-gtk",
@@ -84,7 +84,7 @@ class Desktop(Gtk.Window):
         icons = [("Dateien", "folder", lambda: launch(app_info("thunar"))), ("Internet", "globe", lambda: launch(app_info("org.gnome.Epiphany"))),
                  ("Einstellungen", "settings", lambda: run("neonkern-einstellungen"))]
         if app_info(C64): icons.insert(0, ("C64 Command", "joystick", lambda: launch(app_info(C64))))
-        if LIVE: icons.insert(0, ("Installieren", "download", lambda: run("neonkern-installieren")))
+        if LIVE: icons[:0] = [("Installieren", "download", lambda: run("neonkern-installieren")), *([("Systemcheck", "stethoscope", lambda: run("neonkern-check"))] if self.get_screen().get_height() > 640 else [])]
         col = vbox(spacing=10)
         for name, sym, fn in icons:
             special, name = sym == "download", T(name)

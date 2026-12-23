@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Version, an die das Abbild gehört, zum Beispiel v1.3.0-beta.1. Leer lassen, um es nur zu bauen.
+        description: Version, an die das Abbild gehört, zum Beispiel v1.3.0-beta.2. Leer lassen, um es nur zu bauen.
         type: string
 permissions:
   contents: write

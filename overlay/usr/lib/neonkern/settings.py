@@ -269,7 +269,7 @@ class Settings(NeonWindow):
             extra = [Gtk.Separator(), choice("Beim Einschalten startet von selbst", [("neonkern", "Neonkern"), ("windows", "Windows")], "windows" if found and "Windows" in found[-1] else "neonkern", pick)]
         return vbox(hbox(g, vbox(Glitch("NEONKERN", 34), label("System für alle Rechner", "mono"), label("Cyberpunk C64 Command Edition", "on"), spacing=2), spacing=18), Gtk.Separator(), *lines, *extra,
                     label("Freie Software ohne Gewähr, gebaut aus Paketen von Ubuntu 24.04. Unabhängiges Fanprojekt, ohne Verbindung zu Commodore, Ultimate oder Canonical.", "note", wrap=True),
-                    hbox(text_button("Laufwerke verwalten", lambda: run("gnome-disks"), icon_name="hard-drive"), text_button("Lizenzen", lambda: run("mousepad", "/usr/share/doc/neonkern/copyright"), icon_name="file-text"), homogeneous=True), spacing=10)
+                    text_button("Systemcheck: Läuft hier alles?", lambda: run("neonkern-check"), "on", "stethoscope", h=36), hbox(text_button("Laufwerke verwalten", lambda: run("gnome-disks"), icon_name="hard-drive"), text_button("Lizenzen", lambda: run("mousepad", "/usr/share/doc/neonkern/copyright"), icon_name="file-text"), homogeneous=True), spacing=10)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=System check
+Name[de]=Systemcheck
+Comment=Shows what works on this PC
+Comment[de]=Zeigt, was auf diesem PC läuft
+Exec=neonkern-check
+Icon=neonkern-check
+Categories=System;
+Keywords=hardware;test;log;report;bericht;fehler;treiber;

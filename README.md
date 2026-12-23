@@ -4,18 +4,18 @@
 </picture></h1>
 
 <p align="center">
-  <strong>Neonkern 1.3 Beta 1</strong><br>
+  <strong>Neonkern 1.3 Beta 2</strong><br>
   Das System für alle Rechner &nbsp;·&nbsp; One system for every computer
 </p>
 
 <p align="center">
-  <a href="https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.1/Neonkern-1.3.0-beta.1.iso"><img src=".github/images/download-stick.png" width="256" alt="Download: USB-Abbild / USB image (.iso), 1.2 GB"></a>
-  <a href="https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.1/neonkern_1.3.0-beta.1_all.deb"><img src=".github/images/download-update.png" width="256" alt="Download: Update für / for Neonkern 1.x (.deb)"></a>
+  <a href="https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.2/Neonkern-1.3.0-beta.2.iso"><img src=".github/images/download-stick.png" width="256" alt="Download: USB-Abbild / USB image (.iso), 1.2 GB"></a>
+  <a href="https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.2/neonkern_1.3.0-beta.2_all.deb"><img src=".github/images/download-update.png" width="256" alt="Download: Update für / for Neonkern 1.x (.deb)"></a>
   <a href="https://github.com/breadbin-runner/cyberpunk-c64-command-modern"><img src=".github/images/download-disk.png" width="256" alt="Cyberpunk C64 Command Modern: Windows, macOS, Linux"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/breadbin-runner/neonkern/releases/tag/v1.3.0-beta.1"><strong>Download 1.3 Beta 1</strong></a> &nbsp; / &nbsp;
+  <a href="https://github.com/breadbin-runner/neonkern/releases/tag/v1.3.0-beta.2"><strong>Download 1.3 Beta 2</strong></a> &nbsp; / &nbsp;
   <a href="#deutsch"><strong>Deutsch</strong></a> &nbsp; / &nbsp;
   <a href="#english"><strong>English</strong></a> &nbsp; / &nbsp;
   <a href="https://github.com/breadbin-runner/neonkern/issues">Feedback</a>
@@ -41,13 +41,17 @@
 | **USB-Stick** | ab 2 GB | ab 8 GB | ab 2 GB |
 | **Festplatte** | nicht nötig | nicht nötig | ab 8 GB, neben Windows ab 20 GB |
 
-**Fang mit „Ausprobieren“ an.** Du siehst gleich, ob Bild, Ton und WLAN an deinem PC funktionieren, und Neonkern schreibt dabei nichts auf die Festplatte. Im Dateimanager kommst du trotzdem an die Laufwerke des PCs heran. Was du dort löschst, ist wirklich gelöscht.
+**Fang mit „Ausprobieren“ an.** Der **Systemcheck** auf dem Schreibtisch zeigt dir gleich, ob Bild, Ton und WLAN an deinem PC funktionieren. Neonkern schreibt dabei nichts auf die Festplatte. Im Dateimanager kommst du trotzdem an die Laufwerke des PCs heran. Was du dort löschst, ist wirklich gelöscht.
+
+<p align="center">
+  <a href=".github/images/de-check.png"><img src=".github/images/de-check.png" width="388" alt="Der Systemcheck mit grünen Häkchen für Grafik, Bildschirm, WLAN, Ton und weitere Geräte"></a>
+</p>
 
 Der PC braucht einen 64-Bit-Prozessor von Intel oder AMD und mindestens 1 GB Arbeitsspeicher. Zum Surfen und für C64 Command sollten es 2 GB sein. Auf PCs mit ARM-Prozessor und auf Macs mit Apple-Chip läuft Neonkern nicht.
 
 ### Stick beschreiben
 
-1. Lade [Neonkern-1.3.0-beta.1.iso](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.1/Neonkern-1.3.0-beta.1.iso) (1,2 GB) und vergleiche die Datei mit [SHA256SUMS.txt](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.1/SHA256SUMS.txt).
+1. Lade [Neonkern-1.3.0-beta.2.iso](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.2/Neonkern-1.3.0-beta.2.iso) (1,2 GB) und vergleiche die Datei mit [SHA256SUMS.txt](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.2/SHA256SUMS.txt).
 2. Schreib das Abbild mit einem dieser Programme auf einen USB-Stick. **Dabei wird der Stick gelöscht.**
 
 | Dein Computer | Programm | So geht es |
@@ -133,6 +137,8 @@ Deine Dateien und Einstellungen bleiben dabei erhalten. Ein neues Abbild brauchs
 
 ### Hilfe
 
+**Öffne zuerst den Systemcheck.** Du findest ihn im Startmenü. Er prüft Grafik, WLAN, Ton, Bluetooth, Akku, Kamera, Festplatte und Treiber und sagt dir, was zu tun ist.
+
 <details>
 <summary><strong>Der PC zeigt den Stick im Startmenü nicht an</strong></summary>
 
@@ -173,7 +179,7 @@ Dann ist auf der Festplatte kein Platz frei. Starte Windows, öffne `Neonkern.ex
 5. Klicke mit der rechten Maustaste auf C: und wähle **Volume erweitern**.
 </details>
 
-Nichts davon hilft? [Melde den Fehler auf GitHub](https://github.com/breadbin-runner/neonkern/issues/new/choose) oder schreib an [breadbin-runner@proton.me](mailto:breadbin-runner@proton.me).
+Nichts davon hilft? Klicke im Systemcheck auf **Bericht kopieren** und füge den Text in deine [Fehlermeldung auf GitHub](https://github.com/breadbin-runner/neonkern/issues/new/choose) ein. Er beschreibt deinen PC, aber Namen, Netzwerke, Adressen und Seriennummern stehen nicht darin. Oder schreib an [breadbin-runner@proton.me](mailto:breadbin-runner@proton.me).
 
 ### Datenschutz
 
@@ -185,7 +191,7 @@ Neonkern zählt nichts, sammelt nichts und braucht kein Konto. Von sich aus nimm
 | `api.github.com` | Suche nach neuen Versionen von Neonkern und C64 Command, beim Anmelden und danach alle sechs Stunden | **Einstellungen → Updates** und **C64 Command** |
 | `ntp.ubuntu.com` | Uhrzeit | nicht vorgesehen |
 
-Der Browser und C64 Command bauen eigene Verbindungen auf, sobald du sie öffnest. Der Installationszähler von C64 Command ist ausgeschaltet, bis du ihn selbst einschaltest. Beim Dateitausch und bei der Druckersuche ist dein PC im Heimnetz unter seinem Namen sichtbar.
+Der Browser und C64 Command bauen eigene Verbindungen auf, sobald du sie öffnest. Der Installationszähler von C64 Command ist ausgeschaltet, bis du ihn selbst einschaltest. Beim Dateitausch und bei der Druckersuche ist dein PC im Heimnetz unter seinem Namen sichtbar. Der Systemcheck probiert, ob `github.com` erreichbar ist, und sucht im Heimnetz nach einem C64 Ultimate. Seinen Bericht verschickt er nicht.
 
 ### Lizenzen und Quellcode
 
@@ -221,13 +227,17 @@ Du willst es selbst bauen? [BUILD.md](BUILD.md) erklärt die Schritte. Was sich 
 | **USB stick** | 2 GB or more | 8 GB or more | 2 GB or more |
 | **Hard disk** | not needed | not needed | 8 GB or more, 20 GB next to Windows |
 
-**Start with “Try it out”.** You will see right away whether picture, sound and Wi-Fi work on your PC, and Neonkern does not write anything to the hard disk. You can still reach the drives of the PC in the file manager, so anything you delete there is really deleted.
+**Start with “Try it out”.** The **System check** on the desktop shows you right away whether picture, sound and Wi-Fi work on your PC. Neonkern does not write anything to the hard disk. You can still reach the drives of the PC in the file manager, so anything you delete there is really deleted.
+
+<p align="center">
+  <a href=".github/images/en-check.png"><img src=".github/images/en-check.png" width="388" alt="The System check with green ticks for graphics, display, Wi-Fi, sound and other devices"></a>
+</p>
 
 Your PC needs a 64-bit Intel or AMD processor and at least 1 GB of memory. For browsing the web and for C64 Command it should have 2 GB. Neonkern does not run on PCs with ARM processors or on Macs with Apple silicon.
 
 ### Write the stick
 
-1. Download [Neonkern-1.3.0-beta.1.iso](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.1/Neonkern-1.3.0-beta.1.iso) (1.2 GB) and check it against [SHA256SUMS.txt](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.1/SHA256SUMS.txt).
+1. Download [Neonkern-1.3.0-beta.2.iso](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.2/Neonkern-1.3.0-beta.2.iso) (1.2 GB) and check it against [SHA256SUMS.txt](https://github.com/breadbin-runner/neonkern/releases/download/v1.3.0-beta.2/SHA256SUMS.txt).
 2. Write the image to a USB stick with one of these programs. **This erases the stick.**
 
 | Your computer | Program | How it works |
@@ -315,6 +325,8 @@ Your files and settings stay where they are. You only need a new image when you 
 
 ### Help
 
+**Open the System check first.** You find it in the start menu. It looks at graphics, Wi-Fi, sound, Bluetooth, battery, camera, hard disk and drivers and tells you what to do.
+
 <details>
 <summary><strong>The boot menu of the PC does not show the stick</strong></summary>
 
@@ -355,7 +367,7 @@ Then there is no free room on the disk. Start Windows, open `Neonkern.exe` on th
 5. Right-click C: and choose **Extend Volume**.
 </details>
 
-Still stuck? [Report the problem on GitHub](https://github.com/breadbin-runner/neonkern/issues/new/choose) or write to [breadbin-runner@proton.me](mailto:breadbin-runner@proton.me).
+Still stuck? Click **Copy report** in the System check and paste the text into your [report on GitHub](https://github.com/breadbin-runner/neonkern/issues/new/choose). It describes your PC but leaves out names, networks, addresses and serial numbers. Or write to [breadbin-runner@proton.me](mailto:breadbin-runner@proton.me).
 
 ### Privacy
 
@@ -367,7 +379,7 @@ Neonkern does not count, does not collect and does not need an account. By itsel
 | `api.github.com` | looks for new versions of Neonkern and C64 Command when you log in and every six hours after that | **Settings → Updates** and **C64 Command** |
 | `ntp.ubuntu.com` | time of day | not available |
 
-The browser and C64 Command make their own connections once you open them. The installation counter of C64 Command is off until you turn it on. With file sharing and printer search, your PC is visible by its name on your home network.
+The browser and C64 Command make their own connections once you open them. The installation counter of C64 Command is off until you turn it on. With file sharing and printer search, your PC is visible by its name on your home network. The System check tries to reach `github.com` and looks for a C64 Ultimate on your home network. It does not send its report anywhere.
 
 ### Licences and source code
 

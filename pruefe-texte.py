@@ -6,7 +6,7 @@ sys.path.insert(0, H); sys.dont_write_bytecode = True
 from texte import EN, GLEICH
 SHOW = {"T", "label", "text_button", "icon_button", "choice", "titlebar", "notify", "terminal", "Glitch", "say", "error", "show_tip", "step", "pick_file", "RuntimeError", "flash", "CutButton", "row", "set_text", "show_icon"}
 seen, missing = set(), []
-for f in ("nk.py", "shell.py", "settings.py", "installer.py", "install-backend", "knips.py", "c64.py", "paket.py", "live.py", "verlauf.py", "quelle.py"):
+for f in ("nk.py", "shell.py", "settings.py", "installer.py", "install-backend", "knips.py", "c64.py", "paket.py", "live.py", "verlauf.py", "quelle.py", "check.py"):
     tree = ast.parse(open(f"{H}/{f}").read())
     docs = {id(n.body[0].value) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
     joined = {id(v) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for v in n.values}

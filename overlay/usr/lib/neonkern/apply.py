@@ -20,7 +20,7 @@ SYMBOLS = {
                   "text-html": "file-code", "application-x-cd-image": "disc", "font-x-generic": "file-type", "unknown": "file", "application-octet-stream": "file"},
     "apps": {"org.gnome.Epiphany": "globe", "org.xfce.thunar": "folder", "system-file-manager": "folder", "abiword": "file-text", "gnumeric": "table-2", "org.gnumeric.gnumeric": "table-2", "org.xfce.mousepad": "file-type",
              "galculator": "calculator", "mpv": "play", "org.xfce.ristretto": "image", "org.gnome.Evince": "file", "org.xfce.screenshooter": "camera", "org.gnome.SimpleScan": "scan", "blueman": "bluetooth",
-             "org.gnome.DiskUtility": "hard-drive", "xarchiver": "archive", "org.xfce.taskmanager": "activity", "org.xfce.terminal": "terminal", "utilities-terminal": "terminal", "neonkern": "settings", "neonkern-install": "download"},
+             "org.gnome.DiskUtility": "hard-drive", "xarchiver": "archive", "org.xfce.taskmanager": "activity", "org.xfce.terminal": "terminal", "utilities-terminal": "terminal", "neonkern": "settings", "neonkern-check": "stethoscope", "neonkern-install": "download"},
 }
 
 

@@ -1,5 +1,13 @@
 # Änderungen / Changelog
 
+## 1.3 Beta 2
+
+- Neu: Der **Systemcheck** zeigt, was auf deinem PC läuft und was nicht: Grafik, WLAN, Ton, Bluetooth, Akku, Kamera, Festplatte, Treiber, C64 Command und C64 Ultimate. Er geht auch beim Ausprobieren vom Stick. Du findest ihn im Startmenü und in den Einstellungen unter **System**.
+- Den Bericht des Systemchecks kannst du kopieren oder als Datei speichern. Namen, Netzwerke, Adressen und Seriennummern lässt er weg.
+
+- *New: The **System check** shows what works on your PC and what does not: graphics, Wi-Fi, sound, Bluetooth, battery, camera, hard disk, drivers, C64 Command and C64 Ultimate. It also works when you try Neonkern out from the stick. You find it in the start menu and in the settings under **System**.*
+- *You can copy the report of the System check or save it as a file. It leaves out names, networks, addresses and serial numbers.*
+
 ## 1.3 Beta 1
 
 Die erste öffentliche Ausgabe von Neonkern.
